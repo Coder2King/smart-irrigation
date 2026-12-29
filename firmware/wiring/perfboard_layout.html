@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Smart Irrigation — ESP32 Field Node Perfboard Layout</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 20px; color: #222; background:#f7f7f5; }
+  h1 { font-size: 20px; }
+  h2 { font-size: 16px; margin-top: 28px; }
+  .board-wrap { overflow-x: auto; border: 1px solid #ddd; background: #fff; padding: 8px; }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
+  th { background: #eee; }
+  .swatch { display:inline-block; width:14px; height:14px; border:1px solid #999; vertical-align:middle; margin-right:6px; }
+  .note { font-size: 13px; background:#fff8e1; border:1px solid #ffe0a3; padding:8px 12px; border-radius:4px; }
+  code { background:#eee; padding:1px 4px; border-radius:3px; }
+</style>
+</head>
+<body>
+<h1>ESP32 Field Node — Perfboard (Donut Board) Layout, 213mm × 78mm</h1>
+<p>Board drawn to scale: 84 holes × 31 holes at 2.54mm pitch (≈213mm × 78mm). Dots = perfboard holes.
+Open this file in any browser; zoom in (Ctrl + scroll) for fine detail.</p>
+
+<div class="board-wrap">
+<svg viewBox="0 0 920 400" xmlns="http://www.w3.org/2000/svg" width="1380" height="600">
+  <defs>
+    <pattern id="holes" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="1" fill="#bbb"/>
+    </pattern>
+  </defs>
+
+  <!-- Board -->
+  <rect x="40" y="40" width="840" height="310" fill="url(#holes)" stroke="#333" stroke-width="2"/>
+  <text x="44" y="32" font-size="12" fill="#333">Top edge</text>
+
+  <!-- ===================== RAILS ===================== -->
+  <!-- 3V3 rail (red) -->
+  <line x1="386" y1="50" x2="386" y2="90" stroke="#d33" stroke-width="2"/>
+  <line x1="386" y1="50" x2="733" y2="50" stroke="#d33" stroke-width="2"/>
+  <line x1="733" y1="50" x2="733" y2="310" stroke="#d33" stroke-width="2"/>
+  <line x1="620" y1="50" x2="620" y2="65" stroke="#d33" stroke-width="2"/>
+  <line x1="733" y1="80"  x2="740" y2="80"  stroke="#d33" stroke-width="2"/>
+  <line x1="733" y1="140" x2="740" y2="140" stroke="#d33" stroke-width="2"/>
+  <line x1="733" y1="260" x2="740" y2="260" stroke="#d33" stroke-width="2"/>
+  <line x1="733" y1="310" x2="740" y2="310" stroke="#d33" stroke-width="2"/>
+  <text x="335" y="47" font-size="10" fill="#d33">3V3 rail</text>
+
+  <!-- 5V rail (orange) -->
+  <line x1="386" y1="270" x2="386" y2="325" stroke="#e67e00" stroke-width="2"/>
+  <line x1="386" y1="325" x2="730" y2="325" stroke="#e67e00" stroke-width="2"/>
+  <line x1="230" y1="110" x2="230" y2="325" stroke="#e67e00" stroke-width="2"/>
+  <line x1="730" y1="325" x2="730" y2="200" stroke="#e67e00" stroke-width="2"/>
+  <line x1="730" y1="200" x2="740" y2="200" stroke="#e67e00" stroke-width="2"/>
+  <text x="392" y="320" font-size="10" fill="#e67e00">5V rail</text>
+
+  <!-- GND rail (black) -->
+  <line x1="386" y1="220" x2="386" y2="345" stroke="#111" stroke-width="2"/>
+  <line x1="494" y1="270" x2="494" y2="345" stroke="#111" stroke-width="2"/>
+  <line x1="230" y1="140" x2="230" y2="345" stroke="#111" stroke-width="2"/>
+  <line x1="70"  y1="345" x2="800" y2="345" stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="90"  x2="737" y2="345" stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="90"  x2="740" y2="90"  stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="150" x2="740" y2="150" stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="210" x2="740" y2="210" stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="270" x2="740" y2="270" stroke="#111" stroke-width="2"/>
+  <line x1="737" y1="320" x2="740" y2="320" stroke="#111" stroke-width="2"/>
+  <text x="392" y="340" font-size="10" fill="#111">GND rail</text>
+
+  <!-- ===================== SIGNAL WIRES ===================== -->
+  <!-- GPIO27 -> Flow signal (green) — short run to relocated FLOW block, next to relay -->
+  <polyline points="386,187 330,187 330,272 310,272" fill="none" stroke="#2e8b22" stroke-width="2"/>
+  <!-- GPIO15 -> Tank signal (blue) — short run, D15 is right next to the TANK block -->
+  <polyline points="494,227 710,227 710,280 740,280" fill="none" stroke="#1565c0" stroke-width="2"/>
+  <!-- GPIO2 -> Soil AO (magenta) — short run, D2 is right next to the SOIL block -->
+  <polyline points="494,217 700,217 700,160 740,160" fill="none" stroke="#c2185b" stroke-width="2"/>
+  <!-- GPIO25 -> Relay IN1 (brown) -->
+  <line x1="386" y1="170" x2="230" y2="170" stroke="#7b4a12" stroke-width="2"/>
+  <!-- GPIO23 -> XBee DIN (gray) -->
+  <polyline points="494,90 690,90 690,330 740,330" fill="none" stroke="#666" stroke-width="2"/>
+  <!-- GPIO22 -> XBee DOUT (cyan) -->
+  <polyline points="494,100 685,100 685,320 740,320" fill="none" stroke="#00897b" stroke-width="2"/>
+  <!-- GPIO4 <-> DHT11 DATA (yellow) -->
+  <polyline points="494,200 620,200 620,100 740,100" fill="none" stroke="#caa400" stroke-width="2"/>
+
+  <!-- Pull-up resistor 4.7k between 3V3 rail and GPIO4/DATA line -->
+  <rect x="612" y="65" width="16" height="30" fill="#fff" stroke="#333" stroke-width="1.5"/>
+  <line x1="620" y1="95" x2="620" y2="100" stroke="#caa400" stroke-width="2"/>
+  <text x="600" y="62" font-size="9" fill="#333">4.7kΩ</text>
+
+  <!-- ===================== ESP32 ===================== -->
+  <rect x="390" y="80" width="100" height="200" fill="#cfe2f3" stroke="#1c4587" stroke-width="2"/>
+  <rect x="420" y="68" width="40" height="14" fill="#999" stroke="#555"/>
+  <text x="440" y="78" font-size="9" text-anchor="middle" fill="#222">USB</text>
+  <text x="440" y="185" font-size="13" text-anchor="middle" fill="#1c4587" transform="rotate(90 440 185)">ESP32 DevKit V1</text>
+
+  <!-- Left pins (19), x=386 pad, label ends at x=378 -->
+  <!-- index0..18 y=90..270 step10 -->
+  <!-- Highlighted: idx0 3V3, idx8 D25 (relay), idx10 D27 (flow), idx13 GND, idx18 5V -->
+  <!-- generic gray pads -->
+  <g font-size="8" fill="#333">
+    <!-- 3V3 -->
+    <rect x="382" y="87" width="8" height="6" fill="#d33"/>
+    <text x="376" y="93" text-anchor="end" font-weight="bold" fill="#d33">3V3</text>
+    <!-- EN -->
+    <rect x="384" y="97" width="6" height="6" fill="#bbb"/><text x="376" y="103" text-anchor="end">EN</text>
+    <!-- D36 -->
+    <rect x="384" y="107" width="6" height="6" fill="#bbb"/><text x="376" y="113" text-anchor="end">D36</text>
+    <!-- D39 -->
+    <rect x="384" y="117" width="6" height="6" fill="#bbb"/><text x="376" y="123" text-anchor="end">D39</text>
+    <!-- D34 (now unused — soil moved to D2) -->
+    <rect x="384" y="127" width="6" height="6" fill="#bbb"/><text x="376" y="133" text-anchor="end">D34</text>
+    <!-- D35 -->
+    <rect x="384" y="137" width="6" height="6" fill="#bbb"/><text x="376" y="143" text-anchor="end">D35</text>
+    <!-- D32 (now unused — tank moved to D15) -->
+    <rect x="384" y="147" width="6" height="6" fill="#bbb"/><text x="376" y="153" text-anchor="end">D32</text>
+    <!-- D33 -->
+    <rect x="384" y="157" width="6" height="6" fill="#bbb"/><text x="376" y="163" text-anchor="end">D33</text>
+    <!-- D25 -->
+    <rect x="382" y="167" width="8" height="6" fill="#7b4a12"/>
+    <text x="376" y="173" text-anchor="end" font-weight="bold" fill="#7b4a12">D25</text>
+    <!-- D26 -->
+    <rect x="384" y="177" width="6" height="6" fill="#bbb"/><text x="376" y="183" text-anchor="end">D26</text>
+    <!-- D27 (flow signal — moved here, next to relay/D25) -->
+    <rect x="382" y="187" width="8" height="6" fill="#2e8b22"/>
+    <text x="376" y="193" text-anchor="end" font-weight="bold" fill="#2e8b22">D27</text>
+    <!-- D14 -->
+    <rect x="384" y="197" width="6" height="6" fill="#bbb"/><text x="376" y="203" text-anchor="end">D14</text>
+    <!-- D12 -->
+    <rect x="384" y="207" width="6" height="6" fill="#bbb"/><text x="376" y="213" text-anchor="end">D12</text>
+    <!-- GND -->
+    <rect x="382" y="217" width="8" height="6" fill="#111"/>
+    <text x="376" y="223" text-anchor="end" font-weight="bold" fill="#111">GND</text>
+    <!-- D13 -->
+    <rect x="384" y="227" width="6" height="6" fill="#bbb"/><text x="376" y="233" text-anchor="end">D13</text>
+    <!-- D9 -->
+    <rect x="384" y="237" width="6" height="6" fill="#bbb"/><text x="376" y="243" text-anchor="end">D9</text>
+    <!-- D10 -->
+    <rect x="384" y="247" width="6" height="6" fill="#bbb"/><text x="376" y="253" text-anchor="end">D10</text>
+    <!-- D11 -->
+    <rect x="384" y="257" width="6" height="6" fill="#bbb"/><text x="376" y="263" text-anchor="end">D11</text>
+    <!-- 5V -->
+    <rect x="382" y="267" width="8" height="6" fill="#e67e00"/>
+    <text x="376" y="273" text-anchor="end" font-weight="bold" fill="#e67e00">5V</text>
+  </g>
+
+  <!-- Right pins (19), x=494 pad, label starts at x=502 -->
+  <!-- Highlighted: idx0 D23, idx1 D22, idx5 GND, idx11 D4, idx14 D2 (soil), idx15 D15 (tank), idx18 GND -->
+  <g font-size="8" fill="#333">
+    <!-- D23 -->
+    <rect x="490" y="87" width="8" height="6" fill="#666"/>
+    <text x="502" y="93" font-weight="bold" fill="#666">D23</text>
+    <!-- D22 -->
+    <rect x="490" y="97" width="8" height="6" fill="#00897b"/>
+    <text x="502" y="103" font-weight="bold" fill="#00897b">D22</text>
+    <!-- TX0 -->
+    <rect x="492" y="107" width="6" height="6" fill="#bbb"/><text x="502" y="113">TX0</text>
+    <!-- RX0 -->
+    <rect x="492" y="117" width="6" height="6" fill="#bbb"/><text x="502" y="123">RX0</text>
+    <!-- D21 -->
+    <rect x="492" y="127" width="6" height="6" fill="#bbb"/><text x="502" y="133">D21</text>
+    <!-- GND -->
+    <rect x="490" y="137" width="8" height="6" fill="#111"/>
+    <text x="502" y="143" font-weight="bold" fill="#111">GND</text>
+    <!-- D19 -->
+    <rect x="492" y="147" width="6" height="6" fill="#bbb"/><text x="502" y="153">D19</text>
+    <!-- D18 (now unused — flow moved to D27) -->
+    <rect x="492" y="157" width="6" height="6" fill="#bbb"/><text x="502" y="163">D18</text>
+    <!-- D5 -->
+    <rect x="492" y="167" width="6" height="6" fill="#bbb"/><text x="502" y="173">D5</text>
+    <!-- D17 -->
+    <rect x="492" y="177" width="6" height="6" fill="#bbb"/><text x="502" y="183">D17</text>
+    <!-- D16 -->
+    <rect x="492" y="187" width="6" height="6" fill="#bbb"/><text x="502" y="193">D16</text>
+    <!-- D4 -->
+    <rect x="490" y="197" width="8" height="6" fill="#caa400"/>
+    <text x="502" y="203" font-weight="bold" fill="#caa400">D4</text>
+    <!-- D0 -->
+    <rect x="492" y="207" width="6" height="6" fill="#bbb"/><text x="502" y="213">D0</text>
+    <!-- D2 (soil signal — moved here, next to DHT11/D4) -->
+    <rect x="490" y="217" width="8" height="6" fill="#c2185b"/>
+    <text x="502" y="223" font-weight="bold" fill="#c2185b">D2</text>
+    <!-- D15 (tank signal — moved here, next to DHT11/D4) -->
+    <rect x="490" y="227" width="8" height="6" fill="#1565c0"/>
+    <text x="502" y="233" font-weight="bold" fill="#1565c0">D15</text>
+    <!-- D8 -->
+    <rect x="492" y="237" width="6" height="6" fill="#bbb"/><text x="502" y="243">D8</text>
+    <!-- D7 -->
+    <rect x="492" y="247" width="6" height="6" fill="#bbb"/><text x="502" y="253">D7</text>
+    <!-- D6 -->
+    <rect x="492" y="257" width="6" height="6" fill="#bbb"/><text x="502" y="263">D6</text>
+    <!-- GND -->
+    <rect x="490" y="267" width="8" height="6" fill="#111"/>
+    <text x="502" y="273" font-weight="bold" fill="#111">GND</text>
+  </g>
+
+  <!-- ===================== RELAY MODULE ===================== -->
+  <rect x="70" y="90" width="160" height="120" fill="#fde9d9" stroke="#a05a00" stroke-width="2"/>
+  <text x="150" y="108" font-size="11" text-anchor="middle" fill="#a05a00" font-weight="bold">Relay Module</text>
+  <text x="150" y="122" font-size="9" text-anchor="middle" fill="#555">5V, 1-channel</text>
+  <text x="150" y="134" font-size="9" text-anchor="middle" fill="#555">active-HIGH</text>
+
+  <!-- control pins (right edge, facing ESP32) -->
+  <rect x="226" y="107" width="8" height="6" fill="#e67e00"/><text x="222" y="113" text-anchor="end" font-size="8" fill="#e67e00" font-weight="bold">VCC/JD-VCC</text>
+  <rect x="226" y="137" width="8" height="6" fill="#111"/><text x="222" y="143" text-anchor="end" font-size="8" fill="#111" font-weight="bold">GND</text>
+  <rect x="226" y="167" width="8" height="6" fill="#7b4a12"/><text x="222" y="173" text-anchor="end" font-size="8" fill="#7b4a12" font-weight="bold">IN1</text>
+
+  <!-- output screw terminals (left edge, facing board edge -> off-board to pump) -->
+  <rect x="66" y="107" width="8" height="6" fill="#444"/><text x="78" y="113" font-size="8">NC</text>
+  <rect x="66" y="137" width="8" height="6" fill="#444"/><text x="78" y="143" font-size="8">COM</text>
+  <rect x="66" y="167" width="8" height="6" fill="#444"/><text x="78" y="173" font-size="8">NO</text>
+  <text x="150" y="195" font-size="9" text-anchor="middle" fill="#a05a00">COM/NO → Pump + Pump PSU</text>
+
+  <!-- ===================== FLOW SENSOR (moved next to relay/D27) ===================== -->
+  <rect x="250" y="240" width="60" height="40" fill="#e8f0fe" stroke="#2e8b22" stroke-width="1.5"/>
+  <text x="305" y="252" font-size="8" text-anchor="end" fill="#2e8b22" font-weight="bold">VCC 5V</text>
+  <text x="305" y="262" font-size="8" text-anchor="end" fill="#2e8b22" font-weight="bold">GND</text>
+  <text x="305" y="272" font-size="8" text-anchor="end" fill="#2e8b22" font-weight="bold">SIG</text>
+  <text x="280" y="235" font-size="10" text-anchor="middle" fill="#2e8b22">YF-S401 Flow (Zone1)</text>
+
+  <!-- ===================== RIGHT-SIDE TERMINAL BLOCKS ===================== -->
+  <!-- DHT11 -->
+  <rect x="740" y="70" width="60" height="40" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="745" y="82" font-size="8" fill="#2e7d32" font-weight="bold">VCC</text>
+  <text x="745" y="92" font-size="8" fill="#2e7d32" font-weight="bold">GND</text>
+  <text x="745" y="102" font-size="8" fill="#2e7d32" font-weight="bold">DATA</text>
+  <text x="805" y="93" font-size="10" fill="#2e7d32">DHT11 (Temp/Humidity)</text>
+
+  <!-- SOIL -->
+  <rect x="740" y="130" width="60" height="40" fill="#fce4ec" stroke="#c2185b" stroke-width="1.5"/>
+  <text x="745" y="142" font-size="8" fill="#c2185b" font-weight="bold">VCC</text>
+  <text x="745" y="152" font-size="8" fill="#c2185b" font-weight="bold">GND</text>
+  <text x="745" y="162" font-size="8" fill="#c2185b" font-weight="bold">AO</text>
+  <text x="805" y="153" font-size="10" fill="#c2185b">Soil Moisture (Zone1)</text>
+
+  <!-- TANK -->
+  <rect x="740" y="250" width="60" height="40" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+  <text x="745" y="262" font-size="8" fill="#1565c0" font-weight="bold">VCC</text>
+  <text x="745" y="272" font-size="8" fill="#1565c0" font-weight="bold">GND</text>
+  <text x="745" y="282" font-size="8" fill="#1565c0" font-weight="bold">SIG</text>
+  <text x="805" y="273" font-size="10" fill="#1565c0">Water Level (Tank)</text>
+
+  <!-- XBEE -->
+  <rect x="740" y="305" width="60" height="40" fill="#eceff1" stroke="#444" stroke-width="1.5"/>
+  <text x="745" y="315" font-size="8" fill="#444" font-weight="bold">3V3</text>
+  <text x="745" y="325" font-size="8" fill="#444" font-weight="bold">GND</text>
+  <text x="745" y="335" font-size="8" fill="#00897b" font-weight="bold">DOUT</text>
+  <text x="745" y="345" font-size="8" fill="#666" font-weight="bold">DIN</text>
+  <text x="805" y="328" font-size="10" fill="#444">XBee module</text>
+
+  <text x="44" y="365" font-size="11" fill="#333">Bottom edge — GND rail runs along here</text>
+</svg>
+</div>
+
+<h2>Wire Color Legend</h2>
+<table>
+<tr><th>Color</th><th>Net</th><th>Connects</th></tr>
+<tr><td><span class="swatch" style="background:#d33"></span>Red</td><td>3.3V rail</td><td>ESP32 3V3 → Soil VCC, Tank VCC, XBee 3V3, pull-up resistor</td></tr>
+<tr><td><span class="swatch" style="background:#e67e00"></span>Orange</td><td>5V rail</td><td>ESP32 5V/VIN → Relay VCC/JD-VCC, Flow sensor VCC</td></tr>
+<tr><td><span class="swatch" style="background:#111"></span>Black</td><td>GND rail</td><td>ESP32 GND → Relay GND, all sensor GNDs, XBee GND</td></tr>
+<tr><td><span class="swatch" style="background:#2e8b22"></span>Green</td><td>GPIO27</td><td>YF-S401 Flow sensor SIGNAL</td></tr>
+<tr><td><span class="swatch" style="background:#1565c0"></span>Blue</td><td>GPIO15</td><td>Water level (tank) sensor SIGNAL</td></tr>
+<tr><td><span class="swatch" style="background:#c2185b"></span>Magenta</td><td>GPIO2</td><td>Soil moisture sensor AO</td></tr>
+<tr><td><span class="swatch" style="background:#7b4a12"></span>Brown</td><td>GPIO25</td><td>Relay IN1 (pump 1 control)</td></tr>
+<tr><td><span class="swatch" style="background:#666"></span>Gray</td><td>GPIO23</td><td>XBee DIN (ESP32 Serial2 TX)</td></tr>
+<tr><td><span class="swatch" style="background:#00897b"></span>Teal</td><td>GPIO22</td><td>XBee DOUT (ESP32 Serial2 RX)</td></tr>
+<tr><td><span class="swatch" style="background:#caa400"></span>Yellow</td><td>GPIO4</td><td>DHT11 DATA, with 4.7kΩ pull-up to 3V3</td></tr>
+</table>
+
+<h2>Full Connection Table</h2>
+<table>
+<tr><th>From (ESP32 pin)</th><th>To</th><th>Notes</th></tr>
+<tr><td>3V3</td><td>Soil VCC, Tank VCC, XBee 3V3, pull-up resistor (one leg)</td><td>Common 3.3V rail</td></tr>
+<tr><td>5V (VIN)</td><td>Relay VCC/JD-VCC, Flow sensor VCC</td><td>Common 5V rail — only works while ESP32 is USB-powered</td></tr>
+<tr><td>GND</td><td>Relay GND, DHT11 GND, Soil GND, Flow GND, Tank GND, XBee GND</td><td>Common ground bus — use 3 ESP32 GND pins to spread the load</td></tr>
+<tr><td>GPIO4</td><td>DHT11 DATA + pull-up resistor (other leg → 3V3)</td><td>4.7kΩ resistor required between DATA and 3V3</td></tr>
+<tr><td>GPIO2</td><td>Soil moisture sensor AO</td><td>Analog (ADC2_CH2) — right side, next to DHT11/D4. Strapping pin, but harmless for a passive analog input</td></tr>
+<tr><td>GPIO15</td><td>Water level sensor SIGNAL</td><td>Analog (ADC2_CH3) — right side, next to DHT11/D4. Strapping pin, but harmless for a passive analog input</td></tr>
+<tr><td>GPIO22</td><td>XBee DOUT</td><td>ESP32 Serial2 RX</td></tr>
+<tr><td>GPIO23</td><td>XBee DIN</td><td>ESP32 Serial2 TX</td></tr>
+<tr><td>GPIO25</td><td>Relay IN1</td><td>Active HIGH — HIGH energizes relay, pump ON</td></tr>
+<tr><td>GPIO27</td><td>YF-S401 Flow sensor SIGNAL</td><td>Interrupt input, internal pull-up enabled in firmware — left side, next to relay/D25</td></tr>
+<tr><td>Relay COM/NO</td><td>Pump (+) and Pump power supply (+)</td><td>Off-board — pump's own power circuit, switched by relay</td></tr>
+</table>
+
+<h2>Notes</h2>
+<div class="note">
+<ul>
+<li>Gray pin pads on the ESP32 are <b>not used</b> by this project — left unconnected. Their positions follow the common 38-pin "ESP32 DevKit V1 (DOIT)" silkscreen ordering, top→bottom on each side, starting next to the USB connector. If your board's silkscreen labels are in a different physical position, just match by <b>label</b> (e.g. "D18", "GND"), not by the position drawn here.</li>
+<li>Solder female header strips under the ESP32 footprint so the DevKit can be plugged in/removed.</li>
+<li>The relay module is placed on the left so its screw terminals (COM/NO/NC) face the board edge — easiest for routing the pump and pump-supply wires off-board.</li>
+<li>The DHT11, soil probe, tank level sensor and XBee header are grouped on the right edge (soil/tank deliberately routed next to D4/DHT11 to keep those three short, parallel runs together for easier soldering). The flow sensor's terminal block sits in the bottom-left area, next to the relay, since its signal pin (D27) is on that side of the board.</li>
+<li>Run the 3V3 / 5V / GND rails as continuous copper-strip cuts (if using stripboard) or as solid wire bus lines (if using plain perfboard) — this avoids needing separate jumpers for every VCC/GND pin.</li>
+<li>Double-check the YF-S401 is powered from the <b>5V</b> rail, not 3V3 — confirmed working only after this was correctly wired in your build.</li>
+</ul>
+</div>
+
+</body>
+</html>

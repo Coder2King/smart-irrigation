@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <circle cx="60" cy="60" r="54" fill="#00BCD4" opacity="0.08"/>
+  <rect x="20" y="24" width="78" height="70" rx="12" fill="#00BCD4" opacity="0.12"/>
+  <rect x="20" y="24" width="78" height="70" rx="12" fill="none" stroke="#00695C" stroke-width="2.5" opacity="0.35"/>
+  <rect x="20" y="24" width="78" height="18" rx="12" fill="#00695C" opacity="0.25"/>
+  <line x1="36" y1="18" x2="36" y2="30" stroke="#00695C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <line x1="82" y1="18" x2="82" y2="30" stroke="#00695C" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <g opacity="0.3">
+    <rect x="32" y="54" width="12" height="12" rx="2.5" fill="#4A7289"/>
+    <rect x="50" y="54" width="12" height="12" rx="2.5" fill="#4A7289"/>
+    <rect x="32" y="72" width="12" height="12" rx="2.5" fill="#4A7289"/>
+  </g>
+  <circle cx="86" cy="80" r="17" fill="#29B6F6"/>
+  <line x1="86" y1="71" x2="86" y2="80" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="86" y1="80" x2="92" y2="84" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,83 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read":  "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+
+        "profile": {
+          ".validate": "newData.hasChildren(['displayName','email','createdAt'])"
+        },
+
+        "devices": {
+          "$deviceId": {
+            "commands": {
+              "pump1": { ".validate": "newData.isBoolean()" },
+              "pump2": { ".validate": "newData.isBoolean()" }
+            },
+            "mode": {
+              ".validate": "newData.isString() && (newData.val() === 'auto' || newData.val() === 'manual')"
+            }
+          }
+        },
+
+        "telemetry": {
+          "latest": {
+            ".validate": "newData.hasChildren(['soil1_pct','soil2_pct','flow1_lpm','flow2_lpm','pump1_state','pump2_state','timestamp'])",
+            "soil1_pct":   { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+            "soil2_pct":   { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
+            "flow1_lpm":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "flow2_lpm":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+            "pump1_state": { ".validate": "newData.isBoolean()" },
+            "pump2_state": { ".validate": "newData.isBoolean()" },
+            "timestamp":   { ".validate": "newData.isNumber()" }
+          },
+          "history": {
+            "$pushId": {
+              ".validate": "newData.hasChildren(['timestamp'])",
+              "$other": { ".validate": true }
+            }
+          }
+        },
+
+        "watering_history": {
+          ".indexOn": ["start_time"]
+        },
+
+        "billing": {
+          "monthly": {
+            "$month": {
+              "liters_total":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "cubic_meters":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "estimated_bill": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+            }
+          },
+          "daily": {
+            "$date": {
+              "liters_total":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "cubic_meters":   { ".validate": "newData.isNumber() && newData.val() >= 0" },
+              "estimated_bill": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+            }
+          }
+        }
+      }
+    },
+
+    "device_pairing": {
+      "$code": {
+        ".read":  "auth != null && (!data.exists() || data.child('uid').val() === auth.uid)",
+        ".write": "auth != null && (data.child('uid').val() === auth.uid || newData.child('uid').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['uid','device_name','expires_at','status'])",
+        "uid":         { ".validate": "newData.isString()" },
+        "device_name": { ".validate": "newData.isString()" },
+        "expires_at":  { ".validate": "newData.isNumber()" },
+        "status":      { ".validate": "newData.isString()" }
+      }
+    },
+
+    "$other": {
+      ".read":  false,
+      ".write": false
+    }
+  }
+}
